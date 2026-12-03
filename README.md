@@ -191,6 +191,6 @@ Os testes usam o runner nativo do Node (`node:test`) e cobrem os schemas de vali
 
 ## 👤 Autor
 
-**Geovanni Veras**, desenvolvido com apoio de ferramentas de IA.
+**Geovanni Veras**, **Lucas Anjos**, **Iago Vinícius**.
 
 [LinkedIn](https://www.linkedin.com/in/geovanni-veras-1b4231252/) · [GitHub](https://github.com/geovanniveras)
