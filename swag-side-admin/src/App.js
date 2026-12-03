@@ -6,6 +6,8 @@ import Login from './Login';
 import ProductPage from './ProductPage';
 import StoreFront from './StoreFront';
 import { AuthProvider, useAuth } from './AuthContext';
+import { formatPrice } from './utils/format';
+import { colorName } from './utils/colors';
 import './App.css';
 
 const CART_KEY = 'swag_side_cart';
@@ -41,7 +43,7 @@ function Icon({ name }) {
 
 function ProtectedAdmin({ children }) {
   const { isAdmin, loading } = useAuth();
-  if (loading) return <main className="checkout-page"><div className="empty-state">VALIDANDO SESSAO...</div></main>;
+  if (loading) return <main className="checkout-page"><div className="empty-state">VALIDANDO SESSÃO...</div></main>;
   return isAdmin ? children : <Navigate to="/login" replace state={{ from: '/admin' }} />;
 }
 
@@ -62,7 +64,7 @@ function CartDrawer({ cart, total, isOpen, closeCart, removeFromCart, updateCart
         {cart.length === 0 ? (
           <div className="cart-empty">
             <strong>CARRINHO VAZIO</strong>
-            <span>Adicione uma peca para iniciar o pedido.</span>
+            <span>Adicione uma peça para iniciar o pedido.</span>
             <button onClick={closeCart}>CONTINUAR COMPRANDO</button>
           </div>
         ) : (
@@ -73,8 +75,8 @@ function CartDrawer({ cart, total, isOpen, closeCart, removeFromCart, updateCart
                   {item.imageUrl ? <img src={item.imageUrl} alt={item.name} /> : <div className="cart-thumb-empty">SEM FOTO</div>}
                   <div>
                     <h3>{item.name}</h3>
-                    <p>Tam: {item.selectedSize || 'Unico'}</p>
-                    <span>R$ {Number(item.price).toFixed(2)}</span>
+                    <p>Tam: {item.selectedSize || 'Unico'}{item.selectedColor ? ` · Cor: ${colorName(item.selectedColor)}` : ''}</p>
+                    <span>{formatPrice(item.price)}</span>
                   </div>
                   <div className="qty-control">
                     <button onClick={() => updateCartQuantity(item.cartKey, item.quantity - 1)}>-</button>
@@ -94,7 +96,7 @@ function CartDrawer({ cart, total, isOpen, closeCart, removeFromCart, updateCart
               <button className="clear-cart-button" onClick={clearCart}>LIMPAR CARRINHO</button>
               <div>
                 <span>Total</span>
-                <strong>R$ {total.toFixed(2)}</strong>
+                <strong>{formatPrice(total)}</strong>
               </div>
               <Link to="/checkout" onClick={closeCart} className="whatsapp-button">IR PARA CHECKOUT</Link>
             </div>
@@ -131,12 +133,12 @@ function AppShell() {
     [cart]
   );
 
-  const addToCart = (product, selectedSize, quantity = 1) => {
+  const addToCart = (product, selectedSize, quantity = 1, selectedColor = '') => {
     const stock = Number(product.stock || 0);
     if (stock <= 0) return;
 
     const imageUrl = product.images?.[0]?.url || product.imageUrl || '';
-    const cartKey = `${product.id}-${selectedSize || 'unico'}`;
+    const cartKey = `${product.id}-${selectedSize || 'unico'}-${selectedColor || 'padrao'}`;
     const nextQuantity = Math.max(1, Math.min(Number(quantity) || 1, stock));
 
     setCart((currentCart) => {
@@ -158,6 +160,7 @@ function AppShell() {
           price: Number(product.price),
           imageUrl,
           selectedSize: selectedSize || 'Unico',
+          selectedColor,
           quantity: nextQuantity,
           stock
         }

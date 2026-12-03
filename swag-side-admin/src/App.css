@@ -1293,3 +1293,189 @@ button:disabled,
     aspect-ratio: 4 / 5;
   }
 }
+
+/* ===================================================== */
+/* Ajustes de design: hover, foco e rodapé arredondado   */
+/* ===================================================== */
+
+::selection {
+  background: #000;
+  color: #fff;
+}
+
+/* Transições suaves */
+.primary-button,
+.add-button,
+.whatsapp-button,
+.icon-button,
+.cart-pill,
+.role-toggle,
+.admin-link,
+.nav-links a,
+.size-row button,
+.qty-control button,
+.qty-inline button,
+.remove-button,
+.clear-cart-button,
+.row-actions button,
+.cart-empty button,
+.bento-tile a,
+.site-footer a,
+.site-footer button,
+.back-link {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+/* Botões principais: invertem as cores no hover */
+.primary-button:hover,
+.add-button:hover,
+.whatsapp-button:hover,
+.cart-empty button:hover {
+  background: #fff;
+  color: #000;
+}
+
+.primary-button:disabled,
+.add-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary-button:disabled:hover,
+.add-button:disabled:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* Ícones e botões do topo */
+.icon-button:hover,
+.cart-pill:hover,
+.role-toggle:hover {
+  background: #000;
+  color: #fff;
+}
+
+.cart-pill:hover strong {
+  background: #fff;
+  color: #000;
+}
+
+.nav-links a,
+.admin-link,
+.back-link {
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.nav-links a:hover,
+.admin-link:hover,
+.back-link:hover {
+  text-decoration-line: underline;
+}
+
+/* Botões secundários */
+.size-row button:hover,
+.qty-control button:hover,
+.qty-inline button:hover,
+.remove-button:hover,
+.clear-cart-button:hover,
+.row-actions button:hover {
+  border-color: #000;
+}
+
+.bento-tile a:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* Foco visível para quem navega pelo teclado (acessibilidade) */
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+.qty-control input:focus,
+.qty-inline input:focus,
+.catalog-filters input:focus,
+.catalog-filters select:focus,
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus,
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  border-color: #000;
+  box-shadow: 0 0 0 1px #000;
+}
+
+.hero-copy :focus-visible,
+.bento-tile :focus-visible,
+.site-footer :focus-visible {
+  outline-color: #fff;
+}
+
+/* Rodapé arredondado */
+.site-footer {
+  border-radius: 28px 28px 0 0;
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
+
+.site-footer input:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+.site-footer button:hover {
+  background: transparent;
+  color: #fff;
+}
+
+/* Página de produto: no desktop a foto cabe inteira na tela,
+   junto com nome, preço e botão de comprar (sem precisar rolar) */
+@media (min-width: 921px) {
+  .product-detail {
+    grid-template-columns: auto minmax(360px, 1fr);
+    align-items: start;
+  }
+
+  .main-gallery-image,
+  .thumb-row {
+    /* altura da tela menos o topo e as miniaturas; largura segue a proporção 4:5 */
+    width: clamp(320px, calc((100vh - 260px) * 0.8), 620px);
+  }
+}
+
+/* Seleção de cor na página do produto */
+.color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #bdbdbd;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #fff;
+  transition: border-color 160ms ease, outline-color 160ms ease;
+}
+
+.color-swatch:hover {
+  border-color: #000;
+}
+
+.color-swatch.active {
+  border-color: #000;
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+/* Aviso "produto adicionado" no canto esquerdo, para não cobrir o carrinho */
+.cart-toast {
+  right: auto;
+  left: 24px;
+}

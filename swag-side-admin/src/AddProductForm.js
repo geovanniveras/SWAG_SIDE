@@ -85,7 +85,7 @@ function AddProductForm({ editingProduct, onProductSaved, onCancel }) {
         images: [current.images, ...urls].filter(Boolean).join(', ')
       }));
     } catch {
-      alert('Nao foi possivel enviar a imagem. Confira login de admin e Cloudinary.');
+      alert('Não foi possível enviar a imagem. Confira o login de admin e o Cloudinary.');
     } finally {
       setUploading(false);
       event.target.value = '';
@@ -104,11 +104,11 @@ function AddProductForm({ editingProduct, onProductSaved, onCancel }) {
 
       <div className="form-grid">
         <label>
-          Nome da peca
+          Nome da peça
           <input name="name" value={formData.name} onChange={handleChange} required />
         </label>
         <label>
-          Preco
+          Preço
           <input name="price" type="number" step="0.01" min="0" value={formData.price} onChange={handleChange} required />
         </label>
         <label>

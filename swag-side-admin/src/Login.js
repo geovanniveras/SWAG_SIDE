@@ -27,7 +27,7 @@ function Login() {
       await login(form.email, form.password);
       navigate(location.state?.from || '/admin', { replace: true });
     } catch {
-      setError('Nao foi possivel entrar. Confira e-mail, senha e backend.');
+      setError('Não foi possível entrar. Confira e-mail e senha.');
     } finally {
       setLoading(false);
     }

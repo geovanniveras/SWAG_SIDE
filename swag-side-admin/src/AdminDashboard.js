@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import AddProductForm from './AddProductForm';
 import { initialProducts } from './data/products';
 import api from './services/api';
+import { formatPrice } from './utils/format';
 
 const categories = ['Todos', 'Camisetas', 'Calcas', 'Moletons', 'Jaquetas', 'Acessorios', 'Calçados'];
 
@@ -86,7 +87,7 @@ function AdminDashboard() {
         <div>
           <p className="eyebrow">RBAC ADMIN</p>
           <h1>PAINEL SWEG SIDE</h1>
-          <span>Rota protegida para gerenciar catalogo, estoque e destaques.</span>
+          <span>Rota protegida para gerenciar catálogo, estoque e destaques.</span>
         </div>
         <button className="primary-button" onClick={openCreateForm}>NOVO PRODUTO</button>
       </header>
@@ -128,10 +129,10 @@ function AdminDashboard() {
               <tr>
                 <th>Produto</th>
                 <th>Categoria</th>
-                <th>Preco</th>
+                <th>Preço</th>
                 <th>Estoque</th>
                 <th>Cores</th>
-                <th>Acoes</th>
+                <th>Ações</th>
               </tr>
             </thead>
             <tbody>
@@ -147,7 +148,7 @@ function AdminDashboard() {
                     </div>
                   </td>
                   <td>{product.category || '-'}</td>
-                  <td>R$ {Number(product.price).toFixed(2)}</td>
+                  <td>{formatPrice(product.price)}</td>
                   <td>{product.stock ?? 0}</td>
                   <td>
                     <div className="color-dots">

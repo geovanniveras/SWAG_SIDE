@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from './services/api';
+import { formatPrice } from './utils/format';
+import { colorName } from './utils/colors';
 
 const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER || '5592992284048';
 
@@ -38,7 +40,7 @@ function Checkout({ cart, total, clearCart }) {
     const items = cart
       .map((item) => {
         const subtotal = Number(item.price) * item.quantity;
-        return `${item.quantity}x ${item.name} | Tam: ${item.selectedSize || 'Unico'} | R$ ${subtotal.toFixed(2)}`;
+        return `${item.quantity}x ${item.name} | Tam: ${item.selectedSize || 'Unico'}${item.selectedColor ? ` | Cor: ${colorName(item.selectedColor)}` : ''} | ${formatPrice(subtotal)}`;
       })
       .join('\n');
 
@@ -54,6 +56,7 @@ function Checkout({ cart, total, clearCart }) {
           name: item.name,
           price: Number(item.price),
           selectedSize: item.selectedSize,
+          color: item.selectedColor ? colorName(item.selectedColor) : undefined,
           quantity: item.quantity,
           subtotal: Number(item.price) * item.quantity
         })),
@@ -70,7 +73,7 @@ function Checkout({ cart, total, clearCart }) {
       });
     } catch {
       setSubmitting(false);
-      setError('Nao foi possivel registrar o pedido. Confira o backend e tente novamente.');
+      setError('Não foi possível registrar o pedido. Tente novamente em instantes.');
       return;
     }
 
@@ -79,9 +82,9 @@ function Checkout({ cart, total, clearCart }) {
       `Cliente: ${form.name}\n` +
       `WhatsApp: ${form.phone}\n\n` +
       `Itens:\n${items}\n\n` +
-      `Total: R$ ${total.toFixed(2)}\n\n` +
+      `Total: ${formatPrice(total)}\n\n` +
       `Entrega:\n${address}\n` +
-      `Complemento/observacoes: ${form.notes || 'Sem observacoes'}\n\n` +
+      `Complemento/observações: ${form.notes || 'Sem observações'}\n\n` +
       `Quero finalizar o pagamento deste pedido.`
     );
 
@@ -94,7 +97,7 @@ function Checkout({ cart, total, clearCart }) {
       <main className="checkout-page">
         <section className="empty-state">
           <h1>CHECKOUT</h1>
-          <p>Seu carrinho esta vazio.</p>
+          <p>Seu carrinho está vazio.</p>
           <Link className="primary-button" to="/">VOLTAR PARA A LOJA</Link>
         </section>
       </main>
@@ -124,7 +127,7 @@ function Checkout({ cart, total, clearCart }) {
               <input name="street" value={form.street} onChange={handleChange} required />
             </label>
             <label>
-              Numero
+              Número
               <input name="number" value={form.number} onChange={handleChange} required />
             </label>
             <label>
@@ -146,7 +149,7 @@ function Checkout({ cart, total, clearCart }) {
           </div>
 
           <label>
-            Observacoes
+            Observações
             <textarea name="notes" rows="4" value={form.notes} onChange={handleChange} />
           </label>
 
@@ -163,13 +166,13 @@ function Checkout({ cart, total, clearCart }) {
             {cart.map((item) => (
               <div key={item.cartKey}>
                 <span>{item.quantity}x {item.name}</span>
-                <strong>R$ {(Number(item.price) * item.quantity).toFixed(2)}</strong>
+                <strong>{formatPrice(Number(item.price) * item.quantity)}</strong>
               </div>
             ))}
           </div>
           <div className="summary-total">
             <span>{itemCount} ITEM(NS)</span>
-            <strong>R$ {total.toFixed(2)}</strong>
+            <strong>{formatPrice(total)}</strong>
           </div>
         </aside>
       </section>

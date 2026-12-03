@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { formatPrice } from './utils/format';
 
 const fallbackImage = 'https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=900&auto=format&fit=crop';
 
@@ -21,7 +22,7 @@ function ProductCard({ product, badge, variant = '' }) {
             <h3>{product.name}</h3>
           </Link>
         </div>
-        <strong>R$ {Number(product.price).toFixed(2)}</strong>
+        <strong>{formatPrice(product.price)}</strong>
       </div>
 
       {isSoldOut ? (

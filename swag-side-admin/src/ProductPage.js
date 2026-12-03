@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from './services/api';
+import { formatPrice } from './utils/format';
+import { colorName } from './utils/colors';
 import { getStoredProducts, initialProducts } from './data/products';
 
 const fallbackImage = initialProducts[0].images[0].url;
@@ -11,6 +13,7 @@ function ProductPage({ addToCart }) {
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
+  const [selectedColor, setSelectedColor] = useState('');
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
@@ -22,12 +25,14 @@ function ProductPage({ addToCart }) {
         setProduct(nextProduct);
         setSelectedImage(nextProduct.images?.[0]?.url || fallbackImage);
         setSelectedSize(nextProduct.sizes?.[0] || 'Unico');
+        setSelectedColor(nextProduct.colors?.[0] || '');
       })
       .catch(() => {
         if (localProduct) {
           setProduct(localProduct);
           setSelectedImage(localProduct.images?.[0]?.url || fallbackImage);
           setSelectedSize(localProduct.sizes?.[0] || 'Unico');
+          setSelectedColor(localProduct.colors?.[0] || '');
         }
       })
       .finally(() => setLoading(false));
@@ -45,7 +50,7 @@ function ProductPage({ addToCart }) {
     return (
       <main className="product-page">
         <div className="empty-state">
-          <h1>PRODUTO NAO ENCONTRADO</h1>
+          <h1>PRODUTO NÃO ENCONTRADO</h1>
           <Link className="primary-button" to="/">VOLTAR PARA A LOJA</Link>
         </div>
       </main>
@@ -76,11 +81,28 @@ function ProductPage({ addToCart }) {
         <div className="detail-panel">
           <p className="eyebrow">Produto SWEG SIDE</p>
           <h1>{product.name}</h1>
-          <strong className="detail-price">R$ {Number(product.price).toFixed(2)}</strong>
-          <div className="color-dots">
-            {(product.colors || []).map((color) => <span key={color} style={{ backgroundColor: color }} />)}
-          </div>
+          <strong className="detail-price">{formatPrice(product.price)}</strong>
           <p>{product.description}</p>
+
+          {product.colors?.length > 0 && (
+            <div className="detail-block">
+              <span>COR: {colorName(selectedColor).toUpperCase()}</span>
+              <div className="color-row">
+                {product.colors.map((color) => (
+                  <button
+                    key={color}
+                    type="button"
+                    className={`color-swatch ${selectedColor === color ? 'active' : ''}`}
+                    style={{ backgroundColor: color }}
+                    onClick={() => setSelectedColor(color)}
+                    aria-label={`Cor ${colorName(color)}`}
+                    aria-pressed={selectedColor === color}
+                    title={colorName(color)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="detail-block">
             <span>TAMANHO</span>
@@ -112,7 +134,7 @@ function ProductPage({ addToCart }) {
             </div>
           </div>
 
-          <button className="primary-button wide" onClick={() => addToCart(product, selectedSize, quantity)} disabled={isSoldOut}>
+          <button className="primary-button wide" onClick={() => addToCart(product, selectedSize, quantity, selectedColor)} disabled={isSoldOut}>
             {isSoldOut ? 'PRODUTO ESGOTADO' : 'ADICIONAR AO CARRINHO'}
           </button>
         </div>

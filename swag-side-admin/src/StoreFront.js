@@ -74,7 +74,7 @@ function StoreFront({ addToCart }) {
         <div className="section-heading">
           <div>
             <h2>PRODUTOS</h2>
-            <span>{loading ? 'CARREGANDO' : `${visibleProducts.length} PECA(S)`}</span>
+            <span>{loading ? 'CARREGANDO' : `${visibleProducts.length} PEÇA(S)`}</span>
           </div>
           <div className="catalog-filters">
             <input
@@ -111,7 +111,7 @@ function StoreFront({ addToCart }) {
 
       <section id="drop" className="bento-section">
         <article className="bento-tile large">
-          <img src={bannerOne} alt="Colecao oversized SWEG SIDE" />
+          <img src={bannerOne} alt="Coleção oversized SWEG SIDE" />
           <div>
             <h2>OVERSIZED SYSTEM</h2>
             <a href="#destaques">VER DROP</a>
@@ -125,9 +125,9 @@ function StoreFront({ addToCart }) {
           </div>
         </article>
         <article className="bento-copy">
-          <p>FABRICACAO LIMITADA</p>
+          <p>FABRICAÇÃO LIMITADA</p>
           <h2>LINHAS LIMPAS, PESO CERTO, RUA SEM EXCESSO.</h2>
-          <span>SWEG SIDE trabalha drops pequenos com pecas essenciais, cores neutras e modelagem direta.</span>
+          <span>SWEG SIDE trabalha drops pequenos com peças essenciais, cores neutras e modelagem direta.</span>
         </article>
       </section>
 
@@ -138,7 +138,7 @@ function StoreFront({ addToCart }) {
           <span>Drop semanal. Estoque limitado.</span>
         </div>
         <div>
-          <strong>NAVEGACAO</strong>
+          <strong>NAVEGAÇÃO</strong>
           <a href="#home">Home</a>
           <a href="#destaques">Destaques</a>
           <a href="#drop">Drop</a>
@@ -146,7 +146,7 @@ function StoreFront({ addToCart }) {
         <div>
           <strong>SUPORTE</strong>
           <span>WhatsApp</span>
-          <span>Trocas e devolucoes</span>
+          <span>Trocas e devoluções</span>
           <span>Entrega nacional</span>
         </div>
         <div>
