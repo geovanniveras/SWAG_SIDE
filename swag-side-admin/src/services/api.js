@@ -1,7 +1,19 @@
 import axios from 'axios';
 
+const getApiBaseUrl = () => {
+  if (process.env.REACT_APP_API_URL) {
+    return process.env.REACT_APP_API_URL.replace(/\/$/, '');
+  }
+
+  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+    return 'https://swag-side.onrender.com';
+  }
+
+  return 'http://localhost:3333';
+};
+
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:3333',
+  baseURL: getApiBaseUrl(),
   withCredentials: true
 });
 

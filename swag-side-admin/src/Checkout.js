@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from './services/api';
 
-const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER || '5592985867288';
+const WHATSAPP_NUMBER = process.env.REACT_APP_WHATSAPP_NUMBER || '5592992284048';
 
 function Checkout({ cart, total, clearCart }) {
   const [form, setForm] = useState({
